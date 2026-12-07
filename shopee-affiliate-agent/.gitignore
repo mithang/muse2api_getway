@@ -1,0 +1,5 @@
+.env
+.venv-tts/
+data/
+__pycache__/
+*.pyc
