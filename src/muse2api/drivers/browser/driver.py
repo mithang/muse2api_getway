@@ -225,6 +225,7 @@ class BrowserDriver(MuseDriver):
             exe, self.settings.cdp_port, self.settings.profile_dir,
             headless=self.settings.headless, proxy=self.settings.browser_proxy,
             data_dir=self.settings.data_dir,
+            no_sandbox=self.settings.chromium_no_sandbox,
         )
         ws_url = await self._chromium.start()
         self._browser = await CDPSession.connect(ws_url)

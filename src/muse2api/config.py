@@ -54,6 +54,11 @@ class Settings(BaseSettings):
     chromium_path: str = ""
     cdp_port: int = 19210
     headless: bool = True
+    chromium_no_sandbox: bool = Field(
+        default=False,
+        description="Pass --no-sandbox to Chromium. Needed in containers where the "
+        "kernel/user-namespace sandbox is unavailable (the container runs as non-root).",
+    )
     browser_proxy: str = Field(
         default="",
         description="Proxy for the browser only, e.g. socks5://127.0.0.1:10808 or http://10.144.1.10:8080. "

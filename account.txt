@@ -1,0 +1,9 @@
+Langflow (http://localhost:7860)
+- Username: langflow
+- Password: 0964eb9829b141538343c96c279fe1c6
+- Postgres: user langflow / pass 280b61bc046e1daf84f55e14cf702759 (nội bộ)
+muse2api (http://127.0.0.1:18610)
+- Không có username/password — chỉ dùng API key.
+- API key: m2a-2RZ-gGJ2_x5WSas7ixnnrkfayiUaOOIa (file data/api_key)
+- Admin key: trống trong .env → dùng chung API key ở trên.
+Dùng: Authorization: Bearer m2a-2RZ-gGJ2_x5WSas7ixnnrkfayiUaOOIa

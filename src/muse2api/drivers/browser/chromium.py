@@ -278,12 +278,14 @@ def _manual_holder_steps(profile_dir: Path, platform: str | None = None) -> str:
 
 class ChromiumProcess:
     def __init__(self, executable: str, port: int, profile_dir: Path, *,
-                 headless: bool = True, proxy: str = "", data_dir: Path | None = None):
+                 headless: bool = True, proxy: str = "", data_dir: Path | None = None,
+                 no_sandbox: bool = False):
         self.executable = executable
         self.port = port
         self.profile_dir = profile_dir
         self.headless = headless
         self.proxy = proxy
+        self.no_sandbox = no_sandbox
         self.data_dir = data_dir
         self.output_log = profile_dir.parent / "chromium-output.log"
         self.proc: asyncio.subprocess.Process | None = None
@@ -323,7 +325,7 @@ class ChromiumProcess:
             args.insert(1, f"--proxy-server={self.proxy}")
         if self.headless:
             args[1:1] = ["--headless=new", "--disable-gpu"]
-        if hasattr(os, "geteuid") and os.geteuid() == 0:
+        if self.no_sandbox or (hasattr(os, "geteuid") and os.geteuid() == 0):
             args.insert(1, "--no-sandbox")
         return args
 

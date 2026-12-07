@@ -13,7 +13,8 @@ RUN pip install --no-cache-dir .
 
 ENV MUSE2API_HOST=0.0.0.0 \
     MUSE2API_DATA_DIR=/app/data \
-    MUSE2API_CHROMIUM_PATH=/usr/bin/chromium
+    MUSE2API_CHROMIUM_PATH=/usr/bin/chromium \
+    MUSE2API_CHROMIUM_NO_SANDBOX=true
 
 RUN mkdir -p /app/data && chown -R muse:muse /app
 USER muse
